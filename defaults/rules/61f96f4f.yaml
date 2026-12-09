@@ -1,0 +1,22 @@
+schema_version: 1
+meta:
+  name: 61f96f4f
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T17:01:03+08:00'
+  updated_at: '2026-12-08T17:01:03+08:00'
+rules:
+- id: 61f96f4f
+  title: Pod 被驱逐
+  severity: high
+  tags:
+  - os
+  - k8s
+  match:
+    any:
+    - "The node was low on resource"
+    - "Evicted"
+  explain: "节点资源紧张触发驱逐，Pod 被迁移或删除，常见于内存或磁盘水位过高。\n"
+  action: "1. 检查节点内存与磁盘水位。\n2. 核对 Pod requests/limits 配置。\n3. 扩容节点或清理无用资源。\n"
+  enabled: true
+  status: stable

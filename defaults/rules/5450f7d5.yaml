@@ -1,0 +1,22 @@
+schema_version: 1
+meta:
+  name: 5450f7d5
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:43:41+08:00'
+  updated_at: '2026-12-08T16:43:41+08:00'
+rules:
+- id: 5450f7d5
+  title: Go 并发写 map
+  severity: critical
+  tags:
+  - app
+  - go
+  match:
+    any:
+    - concurrent map writes
+    - concurrent map read and map write
+  explain: "多个 goroutine 同时读写普通 map，Go 运行时会直接 fatal 终止进程，且无法被 recover 捕获。\n"
+  action: "1. 改用 sync.Map 或加 sync.RWMutex。\n2. 缩小 map 共享范围，改为单 goroutine 独占。\n3. 上线前用 -race 跑一遍关键路径。\n"
+  enabled: true
+  status: stable

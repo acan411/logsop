@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: ec7dc4cb
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:43:41+08:00'
+  updated_at: '2026-12-08T16:43:41+08:00'
+rules:
+- id: ec7dc4cb
+  title: Java 数字格式异常
+  severity: low
+  tags:
+  - app
+  - java
+  match:
+    any:
+    - NumberFormatException
+  explain: "字符串转数字时内容不符合数字格式，多来自用户输入、配置项或外部接口字段。\n"
+  action: "1. 核对被转换的原始字符串。\n2. 转换前做空值与格式校验，失败时给默认值。\n3. 对外部输入增加白名单校验。\n"
+  enabled: true
+  status: stable

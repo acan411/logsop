@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: 8c8a1323
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:46:12+08:00'
+  updated_at: '2026-12-08T16:46:12+08:00'
+rules:
+- id: 8c8a1323
+  title: MySQL 唯一键冲突
+  severity: medium
+  tags:
+  - db
+  - mysql
+  match:
+    any:
+    - Duplicate entry .* for key
+  explain: "插入或更新违反唯一索引约束，常见于重复提交、幂等控制缺失、并发写入同一业务键。\n"
+  action: "1. 按错误中的键值定位重复数据来源。\n2. 接口增加幂等控制或唯一键前置校验。\n3. 视业务改用 INSERT ... ON DUPLICATE KEY UPDATE。\n"
+  enabled: true
+  status: stable

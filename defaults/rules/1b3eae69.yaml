@@ -1,0 +1,24 @@
+schema_version: 1
+meta:
+  name: 1b3eae69
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:53:54+08:00'
+  updated_at: '2026-12-08T16:53:54+08:00'
+rules:
+- id: 1b3eae69
+  title: IP 分片丢失
+  severity: medium
+  tags:
+  - network
+  - udp
+  match:
+    any:
+    - fragment reassembly failed
+    - IP fragments failed
+    - fragmented packet dropped
+    - fragments dropped
+  explain: "IP 分片在传输或重组过程中被丢弃，常见于 MTU 不匹配与丢包率偏高。\n"
+  action: "1. 核对链路 MTU 与 MSS 设置。\n2. 避免发送超过 MTU 的 UDP 报文。\n3. 检查中间网络设备的分片策略。\n"
+  enabled: true
+  status: stable

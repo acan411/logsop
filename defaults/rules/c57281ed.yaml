@@ -1,0 +1,22 @@
+schema_version: 1
+meta:
+  name: c57281ed
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:56:12+08:00'
+  updated_at: '2026-12-08T16:56:12+08:00'
+rules:
+- id: c57281ed
+  title: Tomcat Web 应用部署失败
+  severity: high
+  tags:
+  - app
+  - tomcat
+  match:
+    any:
+    - "Error deploying web application archive"
+    - "Deployment of web application archive .* has failed"
+  explain: "WAR 包部署过程中失败，常见于依赖冲突、类缺失或配置错误。\n"
+  action: "1. 查看 catalina 日志中的根因异常。\n2. 核对依赖版本与类冲突。\n3. 检查 context 配置与权限。\n"
+  enabled: true
+  status: stable

@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: cc673b9d
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:56:12+08:00'
+  updated_at: '2026-12-08T16:56:12+08:00'
+rules:
+- id: cc673b9d
+  title: Tomcat 监听器启动失败
+  severity: high
+  tags:
+  - app
+  - tomcat
+  match:
+    any:
+    - "One or more listeners failed to start"
+  explain: "应用监听器初始化抛异常，导致 Web 应用启动失败。\n"
+  action: "1. 查看后续异常堆栈定位监听器。\n2. 核对依赖服务与配置是否就绪。\n3. 修复后重新部署。\n"
+  enabled: true
+  status: stable

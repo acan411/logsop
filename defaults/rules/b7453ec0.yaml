@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: b7453ec0
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:56:12+08:00'
+  updated_at: '2026-12-08T16:56:12+08:00'
+rules:
+- id: b7453ec0
+  title: Nginx 上游响应头过大
+  severity: medium
+  tags:
+  - app
+  - nginx
+  match:
+    any:
+    - "upstream sent too big header"
+  explain: "上游返回的响应头超出 proxy_buffer_size，常见于 Cookie 过大或头部字段冗余。\n"
+  action: "1. 增大 proxy_buffer_size 与 proxy_buffers。\n2. 精简上游响应头与 Cookie。\n3. 排查是否误把大对象放入请求头。\n"
+  enabled: true
+  status: stable

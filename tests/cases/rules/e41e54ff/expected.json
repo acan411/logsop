@@ -1,0 +1,11 @@
+{
+  "rule_id": "e41e54ff",
+  "cases": [
+    {
+      "file": "sample.log",
+      "hits": 5,
+      "first_line": 1,
+      "evidence_contains": "Read timed out"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+schema_version: 1
+meta:
+  name: 99d2503e
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:43:41+08:00'
+  updated_at: '2026-12-08T16:43:41+08:00'
+rules:
+- id: 99d2503e
+  title: Python 编码解码失败
+  severity: low
+  tags:
+  - app
+  - python
+  match:
+    any:
+    - UnicodeDecodeError
+    - UnicodeEncodeError
+  explain: "字节流与文本编码不一致，常见于日志或文件包含非 UTF-8 内容、多来源数据混合编码。\n"
+  action: "1. 确认数据源实际编码。\n2. 统一使用 UTF-8 并显式指定 errors 策略。\n3. 处理历史数据时增加编码探测与告警。\n"
+  enabled: true
+  status: stable

@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: cff9d082
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T09:35:32+08:00'
+  updated_at: '2026-12-08T09:35:32+08:00'
+rules:
+- id: cff9d082
+  title: 使用了已废弃的接口
+  severity: low
+  tags:
+  - app
+  - legacy
+  match:
+    any:
+    - deprecated api
+  explain: "代码调用了已标记废弃的接口，短期可用，但未来升级可能被移除。\n"
+  action: "1. 记录调用位置，排期替换为推荐接口。\n"
+  enabled: true
+  status: draft

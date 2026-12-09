@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: ac7b2547
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:46:12+08:00'
+  updated_at: '2026-12-08T16:46:12+08:00'
+rules:
+- id: ac7b2547
+  title: MySQL 未知字段
+  severity: high
+  tags:
+  - db
+  - mysql
+  match:
+    any:
+    - 'Unknown column .* in '
+  explain: "SQL 引用了不存在的字段，常见于表结构变更后代码未同步、多环境表结构不一致。\n"
+  action: "1. 用 DESC 表名核对字段列表。\n2. 检查代码与 DDL 的发布顺序。\n3. 为关键查询补充集成测试。\n"
+  enabled: true
+  status: stable

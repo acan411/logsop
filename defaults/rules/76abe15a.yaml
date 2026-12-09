@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: 76abe15a
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:46:12+08:00'
+  updated_at: '2026-12-08T16:46:12+08:00'
+rules:
+- id: 76abe15a
+  title: PostgreSQL 表或关系不存在
+  severity: high
+  tags:
+  - db
+  - postgresql
+  match:
+    any:
+    - relation ".*" does not exist
+  explain: "SQL 引用了不存在的表或序列，常见于 search_path 不一致、迁移未执行、大小写混用未加引号。\n"
+  action: "1. 确认 search_path 与实际 schema。\n2. 检查迁移脚本执行记录。\n3. 避免使用未加引号的大小写混写表名。\n"
+  enabled: true
+  status: stable

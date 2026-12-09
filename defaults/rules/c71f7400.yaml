@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: c71f7400
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:56:12+08:00'
+  updated_at: '2026-12-08T16:56:12+08:00'
+rules:
+- id: c71f7400
+  title: Netty 读写超时
+  severity: medium
+  tags:
+  - app
+  - netty
+  match:
+    any:
+    - "io\\.netty\\.handler\\.timeout\\.(Read|Write)TimeoutException"
+  explain: "连接在超时时间内未完成读或写，通道被自动关闭。\n"
+  action: "1. 核对 IdleStateHandler 超时配置。\n2. 排查对端处理慢或网络抖动。\n3. 补充重连与失败重试逻辑。\n"
+  enabled: true
+  status: stable

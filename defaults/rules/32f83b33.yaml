@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: 32f83b33
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:46:12+08:00'
+  updated_at: '2026-12-08T16:46:12+08:00'
+rules:
+- id: 32f83b33
+  title: Oracle 一致性读快照过旧
+  severity: medium
+  tags:
+  - db
+  - oracle
+  match:
+    any:
+    - ORA-01555
+  explain: "回滚段中的一致性读镜像已被覆盖，长查询在 undo 保留期内无法继续，常见于大批量导出与长事务。\n"
+  action: "1. 拆分长查询或改为分批处理。\n2. 缩短事务并控制提交间隔。\n3. 评估 undo 保留时间与表空间容量。\n"
+  enabled: true
+  status: stable

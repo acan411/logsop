@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: 75a86495
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:47:43+08:00'
+  updated_at: '2026-12-08T16:47:43+08:00'
+rules:
+- id: 75a86495
+  title: Redis 脚本执行中拒绝命令
+  severity: high
+  tags:
+  - db
+  - redis
+  match:
+    any:
+    - BUSY Redis is busy running a script
+  explain: "Lua 脚本执行时间超过 lua-time-limit，Redis 拒绝常规命令，仅允许 SCRIPT KILL 或 SHUTDOWN NOSAVE。\n"
+  action: "1. 评估脚本复杂度与处理数据量。\n2. 必要时用 SCRIPT KILL 终止只读脚本。\n3. 将大脚本拆分为可重入的小操作。\n"
+  enabled: true
+  status: stable

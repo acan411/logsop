@@ -1,0 +1,2 @@
+# 构建环境专属依赖：项目依赖（含 pytest）由 uv.lock 导出（build/requirements.lock.txt）
+pyinstaller>=6.11

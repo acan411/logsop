@@ -1,0 +1,2 @@
+2026-12-01 09:40:00 [ERROR] app - java.lang.StackOverflowError
+	at com.example.tree.Walker.visit(Walker.java:57)

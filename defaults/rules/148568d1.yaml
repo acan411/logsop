@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: 148568d1
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:56:12+08:00'
+  updated_at: '2026-12-08T16:56:12+08:00'
+rules:
+- id: 148568d1
+  title: Spring Bean 不存在
+  severity: high
+  tags:
+  - app
+  - spring
+  match:
+    any:
+    - "NoSuchBeanDefinitionException"
+  explain: "按类型或名称注入时未找到对应 Bean，常见于扫描范围缺失或条件装配未生效。\n"
+  action: "1. 确认组件扫描包路径。\n2. 核对 @Conditional 与 profile。\n3. 检查 Bean 名称拼写。\n"
+  enabled: true
+  status: stable

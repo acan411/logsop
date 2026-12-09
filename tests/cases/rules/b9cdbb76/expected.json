@@ -1,0 +1,11 @@
+{
+  "rule_id": "b9cdbb76",
+  "cases": [
+    {
+      "file": "sample.log",
+      "hits": 1,
+      "first_line": 1,
+      "evidence_contains": "Out of memory: Killed process"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+schema_version: 1
+meta:
+  name: 3d73f6e9
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:53:54+08:00'
+  updated_at: '2026-12-08T16:53:54+08:00'
+rules:
+- id: 3d73f6e9
+  title: UDP 接收缓冲区溢出丢包
+  severity: medium
+  tags:
+  - network
+  - udp
+  match:
+    any:
+    - receive buffer errors
+    - packet receive errors
+    - RcvbufErrors
+    - UdpInErrors
+  explain: "内核 UDP 接收缓冲区满导致报文被丢弃，常见于消费速度低于收包速率。\n"
+  action: "1. 提高 net.core.rmem_max 与 socket 接收缓冲区。\n2. 增加消费线程或异步处理。\n3. 评估是否可改用可靠传输协议。\n"
+  enabled: true
+  status: stable

@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: e37e1bc9
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:43:41+08:00'
+  updated_at: '2026-12-08T16:43:41+08:00'
+rules:
+- id: e37e1bc9
+  title: Python 属性错误
+  severity: medium
+  tags:
+  - app
+  - python
+  match:
+    any:
+    - AttributeError
+  explain: "对象没有访问的属性或方法，常见于接口返回结构变更、None 值未判断、属性名拼写错误。\n"
+  action: "1. 按堆栈确认对象实际类型。\n2. 对可能为 None 的返回值先判断。\n3. 使用 getattr 默认值或类型注解提前暴露问题。\n"
+  enabled: true
+  status: stable

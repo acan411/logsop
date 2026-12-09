@@ -1,0 +1,11 @@
+{
+  "rule_id": "df35f00f",
+  "cases": [
+    {
+      "file": "sample.log",
+      "hits": 1,
+      "first_line": 1,
+      "evidence_contains": "Too many connections"
+    }
+  ]
+}

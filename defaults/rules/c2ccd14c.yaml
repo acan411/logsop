@@ -1,0 +1,23 @@
+schema_version: 1
+meta:
+  name: c2ccd14c
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T17:01:03+08:00'
+  updated_at: '2026-12-08T17:01:03+08:00'
+rules:
+- id: c2ccd14c
+  title: K8s 健康探针失败
+  severity: medium
+  tags:
+  - os
+  - k8s
+  match:
+    any:
+    - "Liveness probe failed"
+    - "Readiness probe failed"
+    - "Startup probe failed"
+  explain: "探针连续失败会导致容器重启或从 Service 摘除，影响可用性。\n"
+  action: "1. 检查探针路径、端口与超时配置。\n2. 评估应用启动耗时与就绪条件。\n3. 排查应用僵死或依赖不可用。\n"
+  enabled: true
+  status: stable

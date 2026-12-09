@@ -1,0 +1,44 @@
+# logsop 配置文件（入库基线，可直接编辑）
+# 本机个人项（如日志目录）请写入同目录的 local.config.yaml，该文件不纳入版本管理
+rules:
+  dir: rules
+  include: []
+
+reports:
+  dir: reports
+  keep_days: 30
+  latest_copy: true
+
+scan:
+  default_encoding: auto
+  max_line_chars: 4096
+  timestamp_regex: ""
+  log_dir: ""
+  log_dirs: []
+  max_files: 500
+  max_total_gb: 2
+  keyword_watch:
+    - OutOfMemory
+    - No space left on device
+    - Connection refused
+    - Connection timed out
+    - Read timed out
+    - Segmentation fault
+    - core dumped
+    - panic:
+    - disk quota exceeded
+
+upload:
+  dir: uploads
+  max_file_mb: 500
+  max_total_gb: 2
+  keep_days: 7
+
+web:
+  host: 127.0.0.1
+  port: 0
+
+log:
+  level: INFO
+  max_bytes: 1000000
+  backups: 3

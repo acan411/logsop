@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: 2b8bc235
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T17:01:03+08:00'
+  updated_at: '2026-12-08T17:01:03+08:00'
+rules:
+- id: 2b8bc235
+  title: MySQL 慢查询
+  severity: medium
+  tags:
+  - db
+  - mysql
+  match:
+    any:
+    - "Query_time:"
+  explain: "慢日志记录到执行时间超阈值的 SQL，长时间存在会影响数据库整体吞吐。\n"
+  action: "1. 提取慢 SQL 并用 EXPLAIN 分析。\n2. 补充索引或改写查询。\n3. 评估分页与批量操作规模。\n"
+  enabled: true
+  status: stable

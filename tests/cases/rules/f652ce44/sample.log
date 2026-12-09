@@ -1,0 +1,3 @@
+2026-12-01 11:00:01 [INFO] gateway - dial upstream 192.168.31.31:8080
+2026-12-01 11:00:01 [ERROR] gateway - dial tcp 192.168.31.31:8080: connect: Connection refused
+2026-12-01 11:00:02 [INFO] gateway - fallback to standby 192.168.31.32:8080

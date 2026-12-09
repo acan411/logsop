@@ -1,0 +1,22 @@
+schema_version: 1
+meta:
+  name: 5a8064df
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:47:43+08:00'
+  updated_at: '2026-12-08T16:47:43+08:00'
+rules:
+- id: 5a8064df
+  title: Redis 集群槽位重定向
+  severity: medium
+  tags:
+  - db
+  - redis
+  match:
+    any:
+    - MOVED \d+
+    - ASK \d+
+  explain: "客户端访问了非目标节点，集群返回槽位重定向，通常是客户端未适配集群模式或拓扑缓存过期。\n"
+  action: "1. 使用支持集群模式的客户端并刷新拓扑缓存。\n2. 检查连接是否指向代理或错误节点。\n3. 拓扑变更后重建客户端连接。\n"
+  enabled: true
+  status: stable

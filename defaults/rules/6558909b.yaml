@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: 6558909b
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:56:12+08:00'
+  updated_at: '2026-12-08T16:56:12+08:00'
+rules:
+- id: 6558909b
+  title: Spring Bean 创建失败
+  severity: high
+  tags:
+  - app
+  - spring
+  match:
+    any:
+    - "BeanCreationException"
+  explain: "容器初始化 Bean 时失败，常见于依赖缺失、配置错误或初始化方法抛异常。\n"
+  action: "1. 查看异常链最底层原因。\n2. 核对依赖注入与配置项。\n3. 检查初始化方法中的外部依赖。\n"
+  enabled: true
+  status: stable

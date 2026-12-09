@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: 62d1905f
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:43:41+08:00'
+  updated_at: '2026-12-08T16:43:41+08:00'
+rules:
+- id: 62d1905f
+  title: Go goroutine 栈超限
+  severity: high
+  tags:
+  - app
+  - go
+  match:
+    any:
+    - goroutine stack exceeds
+  explain: "递归过深或调用链过长导致 goroutine 栈超过上限，进程无法恢复。\n"
+  action: "1. 检查递归终止条件。\n2. 将深度递归改为迭代或分治。\n3. 限制单次请求的处理规模。\n"
+  enabled: true
+  status: stable

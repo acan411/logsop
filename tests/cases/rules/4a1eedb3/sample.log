@@ -1,0 +1,5 @@
+2026-12-01 10:15:02.331 [WARN] order-service - transaction rollback, retrying
+2026-12-01 10:15:02.412 [ERROR] order-service - Deadlock found when trying to get lock; try restarting transaction
+	at com.example.order.OrderRepository.update(OrderRepository.java:88)
+	at com.example.order.OrderService.pay(OrderService.java:143)
+2026-12-01 10:15:03.001 [INFO] order-service - retry transaction 1 success

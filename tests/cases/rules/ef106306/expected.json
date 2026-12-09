@@ -1,0 +1,11 @@
+{
+  "rule_id": "ef106306",
+  "cases": [
+    {
+      "file": "sample.log",
+      "hits": 1,
+      "first_line": 1,
+      "evidence_contains": "java.lang.OutOfMemoryError"
+    }
+  ]
+}

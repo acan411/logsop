@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: c2461953
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:56:12+08:00'
+  updated_at: '2026-12-08T16:56:12+08:00'
+rules:
+- id: c2461953
+  title: Tomcat 响应已提交后转发
+  severity: medium
+  tags:
+  - app
+  - tomcat
+  match:
+    any:
+    - "Cannot forward after response has been committed"
+  explain: "响应已开始输出后仍尝试转发或重定向，常见于异常处理路径重复写响应。\n"
+  action: "1. 检查异常处理是否重复转发。\n2. 确保响应提交前完成所有跳转判断。\n3. 统一返回流程避免二次写响应。\n"
+  enabled: true
+  status: stable

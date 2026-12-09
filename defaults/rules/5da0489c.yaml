@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: 5da0489c
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:46:12+08:00'
+  updated_at: '2026-12-08T16:46:12+08:00'
+rules:
+- id: 5da0489c
+  title: Oracle 临时表空间不足
+  severity: high
+  tags:
+  - db
+  - oracle
+  match:
+    any:
+    - ORA-01652
+  explain: "排序或哈希操作所需临时空间不足，常见于大结果集排序、缺少索引、并发大查询。\n"
+  action: "1. 定位占用临时段的 SQL 与执行计划。\n2. 优化排序去重逻辑并补充索引。\n3. 评估临时表空间容量与自动扩展设置。\n"
+  enabled: true
+  status: stable

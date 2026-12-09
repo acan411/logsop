@@ -1,0 +1,22 @@
+schema_version: 1
+meta:
+  name: 303087a5
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T17:01:03+08:00'
+  updated_at: '2026-12-08T17:01:03+08:00'
+rules:
+- id: 303087a5
+  title: Go 程序 panic
+  severity: high
+  tags:
+  - app
+  - go
+  match:
+    any:
+    - "^panic: "
+    - "\\tpanic: "
+  explain: "Go 运行时发生未恢复的 panic，进程通常直接退出。\n"
+  action: "1. 根据堆栈定位触发位置。\n2. 补充边界校验与 recover。\n3. 关键路径增加 panic 上报。\n"
+  enabled: true
+  status: stable

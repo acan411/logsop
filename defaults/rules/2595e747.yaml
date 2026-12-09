@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: 2595e747
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:56:12+08:00'
+  updated_at: '2026-12-08T16:56:12+08:00'
+rules:
+- id: 2595e747
+  title: Nginx 目录索引被禁止
+  severity: low
+  tags:
+  - app
+  - nginx
+  match:
+    any:
+    - "directory index of .* is forbidden"
+  explain: "访问了未开启目录索引的目录路径，返回 403，通常为链接或配置错误。\n"
+  action: "1. 确认请求路径是否正确。\n2. 需要时开启 autoindex 或补 index 配置。\n3. 排查前端跳转链接是否多拼了目录。\n"
+  enabled: true
+  status: stable

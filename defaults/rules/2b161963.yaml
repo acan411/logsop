@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: 2b161963
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:46:12+08:00'
+  updated_at: '2026-12-08T16:46:12+08:00'
+rules:
+- id: 2b161963
+  title: Redis 只读副本拒绝写入
+  severity: high
+  tags:
+  - db
+  - redis
+  match:
+    any:
+    - READONLY You can't write against a read only replica
+  explain: "写命令发到了只读副本，通常是主从切换后客户端仍连接旧节点或读写地址配置错误。\n"
+  action: "1. 确认当前主节点与实际连接地址。\n2. 通过代理或哨兵获取可写节点。\n3. 校验读写分离配置与故障切换逻辑。\n"
+  enabled: true
+  status: stable

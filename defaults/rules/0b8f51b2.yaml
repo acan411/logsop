@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: 0b8f51b2
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T17:01:03+08:00'
+  updated_at: '2026-12-08T17:01:03+08:00'
+rules:
+- id: 0b8f51b2
+  title: 线程池拒绝任务
+  severity: high
+  tags:
+  - app
+  - java
+  match:
+    any:
+    - "RejectedExecutionException"
+  explain: "线程池队列与最大线程数均已满，新任务被拒绝执行，常见于下游变慢导致阻塞。\n"
+  action: "1. 检查线程池队列长度与活跃线程数。\n2. 定位阻塞在下游的慢调用。\n3. 调整池参数或增加限流降级。\n"
+  enabled: true
+  status: stable

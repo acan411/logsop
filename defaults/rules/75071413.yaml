@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: '75071413'
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:56:12+08:00'
+  updated_at: '2026-12-08T16:56:12+08:00'
+rules:
+- id: '75071413'
+  title: Netty ByteBuf 未释放
+  severity: high
+  tags:
+  - app
+  - netty
+  match:
+    any:
+    - "LEAK: ByteBuf\\.release\\(\\) was not called"
+  explain: "Netty 检测到 ByteBuf 未释放，持续泄漏会触发直接内存溢出。\n"
+  action: "1. 定位泄漏位置并补 release。\n2. 避免在异步回调中跨线程持有 ByteBuf。\n3. 使用 ReferenceCountUtil.release 兜底。\n"
+  enabled: true
+  status: stable

@@ -1,0 +1,22 @@
+schema_version: 1
+meta:
+  name: e1774d45
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:46:12+08:00'
+  updated_at: '2026-12-08T16:46:12+08:00'
+rules:
+- id: e1774d45
+  title: Elasticsearch 索引被置为只读
+  severity: high
+  tags:
+  - db
+  - elasticsearch
+  match:
+    any:
+    - cluster_block_exception
+    - 'blocked by: \[FORBIDDEN/12/index read-only'
+  explain: "磁盘水位超过阈值后集群自动将索引置为只读，写入被拒绝。\n"
+  action: "1. 清理磁盘或扩容节点存储。\n2. 用 PUT index/_settings 移除 read_only_allow_delete。\n3. 调整磁盘水位阈值并增加容量告警。\n"
+  enabled: true
+  status: stable

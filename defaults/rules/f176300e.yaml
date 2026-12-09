@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: f176300e
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:43:41+08:00'
+  updated_at: '2026-12-08T16:43:41+08:00'
+rules:
+- id: f176300e
+  title: Python 名称未定义
+  severity: high
+  tags:
+  - app
+  - python
+  match:
+    any:
+    - NameError
+  explain: "使用了未定义或作用域外的变量名，多见于重构遗漏、变量只在部分分支定义、导入缺失。\n"
+  action: "1. 按堆栈定位变量并检查定义路径。\n2. 保证所有分支都已完成赋值。\n3. 用静态检查工具扫描未定义名称。\n"
+  enabled: true
+  status: stable

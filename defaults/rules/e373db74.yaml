@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: e373db74
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:43:41+08:00'
+  updated_at: '2026-12-08T16:43:41+08:00'
+rules:
+- id: e373db74
+  title: Java 非法参数
+  severity: low
+  tags:
+  - app
+  - java
+  match:
+    any:
+    - IllegalArgumentException
+  explain: "方法入参不满足约定（范围、非空、格式等），通常是调用方传参错误或缺少前置校验。\n"
+  action: "1. 查看异常信息中的参数说明。\n2. 在入口处补充参数校验与明确报错。\n3. 补充单元测试覆盖异常入参。\n"
+  enabled: true
+  status: stable

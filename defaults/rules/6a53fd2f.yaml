@@ -1,0 +1,22 @@
+schema_version: 1
+meta:
+  name: 6a53fd2f
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:43:41+08:00'
+  updated_at: '2026-12-08T16:43:41+08:00'
+rules:
+- id: 6a53fd2f
+  title: Python 模块导入失败
+  severity: high
+  tags:
+  - app
+  - python
+  match:
+    any:
+    - ModuleNotFoundError
+    - ImportError
+  explain: "依赖未安装或导入路径不正确，常见于部署环境缺少包、虚拟环境不一致、循环导入。\n"
+  action: "1. 确认部署环境已安装对应依赖及版本。\n2. 检查包名拼写与 PYTHONPATH。\n3. 循环导入改为延迟导入或重构模块依赖。\n"
+  enabled: true
+  status: stable

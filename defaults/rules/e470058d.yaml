@@ -1,0 +1,23 @@
+schema_version: 1
+meta:
+  name: e470058d
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:53:54+08:00'
+  updated_at: '2026-12-08T16:53:54+08:00'
+rules:
+- id: e470058d
+  title: 连接被远端关闭
+  severity: medium
+  tags:
+  - network
+  - tcp
+  match:
+    any:
+    - Connection closed by remote host
+    - Connection closed by foreign host
+    - remote end closed connection without response
+  explain: "对端在交互完成前主动关闭连接，常见于对端超时策略、负载均衡摘除或协议不匹配。\n"
+  action: "1. 查看对端服务日志与超时配置。\n2. 检查负载均衡空闲超时与后端健康检查。\n3. 确认协议与报文格式匹配。\n"
+  enabled: true
+  status: stable

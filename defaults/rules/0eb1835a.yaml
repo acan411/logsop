@@ -1,0 +1,22 @@
+schema_version: 1
+meta:
+  name: 0eb1835a
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T17:01:03+08:00'
+  updated_at: '2026-12-08T17:01:03+08:00'
+rules:
+- id: 0eb1835a
+  title: 请求处理耗时过长
+  severity: medium
+  tags:
+  - app
+  - perf
+  match:
+    any:
+    - "took \\d{4,}ms"
+    - "took\\[\\d{4,}(\\.\\d+)?ms\\]"
+  explain: "单次请求处理耗时超过 1 秒，常见于慢查询、下游阻塞或大结果集。\n"
+  action: "1. 定位耗时集中在哪个阶段。\n2. 检查下游依赖与数据库慢查询。\n3. 优化代码路径或增加缓存。\n"
+  enabled: true
+  status: stable

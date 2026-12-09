@@ -1,0 +1,22 @@
+schema_version: 1
+meta:
+  name: 84b7a3a0
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:46:12+08:00'
+  updated_at: '2026-12-08T16:47:48+08:00'
+rules:
+- id: 84b7a3a0
+  title: Redis 持久化失败拒绝写入
+  severity: high
+  tags:
+  - db
+  - redis
+  match:
+    any:
+    - MISCONF Redis is configured to save RDB snapshots
+    - MISCONF Errors writing to the AOF file
+  explain: "后台持久化连续失败，Redis 为避免数据丢失停止接受写命令。\n"
+  action: "1. 检查磁盘空间、权限与持久化目录。\n2. 查看持久化日志中的具体失败原因。\n3. 恢复后按需清理并重试持久化。\n"
+  enabled: true
+  status: stable

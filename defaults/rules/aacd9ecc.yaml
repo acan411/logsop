@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: aacd9ecc
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:56:12+08:00'
+  updated_at: '2026-12-08T16:56:12+08:00'
+rules:
+- id: aacd9ecc
+  title: Tomcat 连接器线程池耗尽
+  severity: high
+  tags:
+  - app
+  - tomcat
+  match:
+    any:
+    - "Maximum number of threads"
+  explain: "连接器线程数达到 maxThreads 上限，新请求排队或超时。\n"
+  action: "1. 评估 maxThreads 与业务 IO 模型。\n2. 排查慢接口与线程阻塞。\n3. 优化耗时操作或改为异步处理。\n"
+  enabled: true
+  status: stable

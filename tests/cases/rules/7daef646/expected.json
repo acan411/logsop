@@ -1,0 +1,11 @@
+{
+  "rule_id": "7daef646",
+  "cases": [
+    {
+      "file": "sample.log",
+      "hits": 1,
+      "first_line": 1,
+      "evidence_contains": "Temporary failure in name resolution"
+    }
+  ]
+}

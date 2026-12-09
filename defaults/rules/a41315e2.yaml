@@ -1,0 +1,22 @@
+schema_version: 1
+meta:
+  name: a41315e2
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:46:12+08:00'
+  updated_at: '2026-12-08T16:46:12+08:00'
+rules:
+- id: a41315e2
+  title: MySQL 连接中断
+  severity: high
+  tags:
+  - db
+  - mysql
+  match:
+    any:
+    - Communications link failure
+    - Lost connection to MySQL server
+  explain: "应用与数据库的连接中断，常见于网络抖动、连接被中间件或防火墙断开、服务端重启、连接空闲超时。\n"
+  action: "1. 检查数据库实例状态与重启记录。\n2. 对齐连接池最大空闲时间与 wait_timeout。\n3. 开启连接有效性检测并配置有限重试。\n"
+  enabled: true
+  status: stable

@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: 543c3fb1
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:43:41+08:00'
+  updated_at: '2026-12-08T16:43:41+08:00'
+rules:
+- id: 543c3fb1
+  title: Python JSON 解析失败
+  severity: low
+  tags:
+  - app
+  - python
+  match:
+    any:
+    - JSONDecodeError
+  explain: "文本不符合 JSON 格式，常见于接口返回 HTML 错误页、内容被截断、编码不一致。\n"
+  action: "1. 打印响应前若干字符与 Content-Type。\n2. 解析前校验状态码与内容类型。\n3. 对大响应增加完整性校验。\n"
+  enabled: true
+  status: stable

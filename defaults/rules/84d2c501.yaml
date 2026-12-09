@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: 84d2c501
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:46:12+08:00'
+  updated_at: '2026-12-08T16:46:12+08:00'
+rules:
+- id: 84d2c501
+  title: PostgreSQL 并发更新序列化失败
+  severity: medium
+  tags:
+  - db
+  - postgresql
+  match:
+    any:
+    - could not serialize access due to concurrent update
+  explain: "事务隔离级别较高时检测到并发修改冲突，事务被要求回滚重试。\n"
+  action: "1. 对冲突事务做有限次数重试。\n2. 缩短事务并减少热点行更新。\n3. 评估是否可降级隔离级别或改用行级锁。\n"
+  enabled: true
+  status: stable

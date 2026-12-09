@@ -1,0 +1,22 @@
+schema_version: 1
+meta:
+  name: f652ce44
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T09:35:32+08:00'
+  updated_at: '2026-12-08T09:35:32+08:00'
+rules:
+- id: f652ce44
+  title: 上游连接被拒绝
+  severity: high
+  tags:
+  - network
+  - tcp
+  match:
+    any:
+    - Connection refused
+    - 'connect: connection refused'
+  explain: "本机尝试连接对端端口时被对端拒绝，通常说明目标服务没启动、端口写错，\n或者中间有防火墙、安全组直接拒绝。\n"
+  action: "1. 确认目标服务进程是否存活、监听端口是否正确。\n2. 从本机用 telnet 或 nc 验证网络连通性。\n3. 检查防火墙与安全组策略是否放行。\n"
+  enabled: true
+  status: stable

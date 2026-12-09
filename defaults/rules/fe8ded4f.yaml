@@ -1,0 +1,23 @@
+schema_version: 1
+meta:
+  name: fe8ded4f
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:46:12+08:00'
+  updated_at: '2026-12-08T16:46:12+08:00'
+rules:
+- id: fe8ded4f
+  title: MySQL 写入与字段约束不符
+  severity: medium
+  tags:
+  - db
+  - mysql
+  match:
+    any:
+    - Data too long for column
+    - Incorrect string value
+    - Column '.*' cannot be null
+  explain: "写入值与字段长度、字符集或非空约束不符，常见于长度评估不足、含四字节字符、入参缺失。\n"
+  action: "1. 核对报错字段定义与实际写入值。\n2. 字符集统一为 utf8mb4 并评估字段长度。\n3. 入口补充长度与非空校验。\n"
+  enabled: true
+  status: stable

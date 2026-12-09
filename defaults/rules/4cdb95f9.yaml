@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: 4cdb95f9
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T09:35:32+08:00'
+  updated_at: '2026-12-08T09:35:32+08:00'
+rules:
+- id: 4cdb95f9
+  title: 触发限流
+  severity: low
+  tags:
+  - app
+  - http
+  match:
+    any:
+    - 429 Too Many Requests
+  explain: "请求频率超过上游配额被限流，通常是调用方没有做退避或配额分配不足。\n"
+  action: "1. 检查调用量与突发峰值。\n2. 增加指数退避与本地限流。\n3. 与上游确认配额与扩容方案。\n"
+  enabled: true
+  status: stable

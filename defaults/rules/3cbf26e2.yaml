@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: 3cbf26e2
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:56:12+08:00'
+  updated_at: '2026-12-08T16:56:12+08:00'
+rules:
+- id: 3cbf26e2
+  title: Spring 事务回滚异常
+  severity: high
+  tags:
+  - app
+  - spring
+  match:
+    any:
+    - "UnexpectedRollbackException"
+  explain: "事务已被标记为回滚但外层仍尝试提交，常见于内层异常被捕获后未处理。\n"
+  action: "1. 定位触发回滚的原始异常。\n2. 核对事务传播行为配置。\n3. 避免捕获异常后继续提交事务。\n"
+  enabled: true
+  status: stable

@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: c9afe662
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:43:41+08:00'
+  updated_at: '2026-12-08T16:43:41+08:00'
+rules:
+- id: c9afe662
+  title: Go 切片边界越界
+  severity: high
+  tags:
+  - app
+  - go
+  match:
+    any:
+    - slice bounds out of range
+  explain: "切片表达式 [low:high] 超出底层容量，常见于分页截取、协议分包与偏移量计算。\n"
+  action: "1. 校验 low/high 不超过 len。\n2. 封装安全截取函数统一处理越界。\n3. 检查分包逻辑对不完整包的处理。\n"
+  enabled: true
+  status: stable

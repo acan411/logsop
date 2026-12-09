@@ -1,0 +1,22 @@
+schema_version: 1
+meta:
+  name: 32802cdb
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:53:54+08:00'
+  updated_at: '2026-12-08T16:53:54+08:00'
+rules:
+- id: 32802cdb
+  title: 管道破裂
+  severity: medium
+  tags:
+  - network
+  - tcp
+  match:
+    any:
+    - Broken pipe
+    - EPIPE
+  explain: "向已被对端关闭的连接写数据，常见于长连接保活缺失或对端提前退出。\n"
+  action: "1. 增加连接健康检查与重连逻辑。\n2. 关闭连接前先探测对端状态。\n3. 忽略 SIGPIPE 并处理写失败。\n"
+  enabled: true
+  status: stable

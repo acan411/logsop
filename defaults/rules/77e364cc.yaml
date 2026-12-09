@@ -1,0 +1,23 @@
+schema_version: 1
+meta:
+  name: 77e364cc
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T17:01:03+08:00'
+  updated_at: '2026-12-08T17:01:03+08:00'
+rules:
+- id: 77e364cc
+  title: Kafka 频繁 rebalance
+  severity: medium
+  tags:
+  - app
+  - kafka
+  match:
+    any:
+    - "Preparing to rebalance group"
+    - "Revoking previously assigned partitions"
+    - "Attempt to heartbeat failed since group is rebalancing"
+  explain: "消费者组反复触发再均衡，期间分区停止消费，常见于消费者超时或频繁上下线。\n"
+  action: "1. 检查会话超时与心跳配置。\n2. 排查消费者 GC 停顿或处理超时。\n3. 减少消费者实例频繁重启。\n"
+  enabled: true
+  status: stable

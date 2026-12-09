@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: 190a2ed5
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:43:41+08:00'
+  updated_at: '2026-12-08T16:43:41+08:00'
+rules:
+- id: 190a2ed5
+  title: Go 空指针解引用
+  severity: critical
+  tags:
+  - app
+  - go
+  match:
+    any:
+    - nil pointer dereference
+  explain: "对 nil 指针或未初始化结构体解引用，进程直接 panic 退出，常见于初始化缺失、错误被忽略后继续使用。\n"
+  action: "1. 按 panic 堆栈定位解引用行。\n2. 初始化路径与错误返回必须显式处理。\n3. 对外部返回的指针判空后再使用。\n"
+  enabled: true
+  status: stable

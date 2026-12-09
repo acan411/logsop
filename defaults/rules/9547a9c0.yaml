@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: 9547a9c0
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:46:12+08:00'
+  updated_at: '2026-12-08T16:46:12+08:00'
+rules:
+- id: 9547a9c0
+  title: MySQL 表不存在
+  severity: high
+  tags:
+  - db
+  - mysql
+  match:
+    any:
+    - Table '.*' doesn't exist
+  explain: "SQL 引用的表不存在，常见于库表名写错、分库分表路由错误、DDL 未同步到当前环境。\n"
+  action: "1. 确认实际库名、表名与目标环境。\n2. 核对分库分表路由规则。\n3. 将 DDL 纳入版本化发布流程。\n"
+  enabled: true
+  status: stable

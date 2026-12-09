@@ -1,0 +1,23 @@
+schema_version: 1
+meta:
+  name: 7daef646
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T09:35:32+08:00'
+  updated_at: '2026-12-08T09:35:32+08:00'
+rules:
+- id: 7daef646
+  title: DNS 解析失败
+  severity: medium
+  tags:
+  - network
+  - dns
+  match:
+    any:
+    - Temporary failure in name resolution
+    - Name or service not known
+  explain: "域名无法解析，可能是 DNS 服务不可用、域名写错或本机 DNS 配置异常。\n"
+  action: "1. 用 nslookup 或 dig 验证域名解析。\n2. 检查 /etc/resolv.conf 或本机 DNS 配置。\n3. 评估是否需要本地缓存或降级直连
+    IP。\n"
+  enabled: true
+  status: stable

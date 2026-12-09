@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: e2be42f1
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:56:12+08:00'
+  updated_at: '2026-12-08T16:56:12+08:00'
+rules:
+- id: e2be42f1
+  title: Nginx worker 连接数耗尽
+  severity: high
+  tags:
+  - app
+  - nginx
+  match:
+    any:
+    - "worker_connections are not enough"
+  explain: "单个 worker 的连接数达到 worker_connections 上限，新连接被丢弃。\n"
+  action: "1. 提高 worker_connections 与 worker_processes。\n2. 检查是否存在连接泄漏或慢请求堆积。\n3. 必要时开启 keepalive 复用上游连接。\n"
+  enabled: true
+  status: stable

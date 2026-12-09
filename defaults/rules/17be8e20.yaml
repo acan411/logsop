@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: 17be8e20
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:46:12+08:00'
+  updated_at: '2026-12-08T16:46:12+08:00'
+rules:
+- id: 17be8e20
+  title: MySQL 锁等待超时
+  severity: high
+  tags:
+  - db
+  - mysql
+  match:
+    any:
+    - Lock wait timeout exceeded
+  explain: "事务等待行锁超过 innodb_lock_wait_timeout，通常是另一事务长时间未提交或更新条件未命中索引导致锁范围过大。\n"
+  action: "1. 查询 information_schema.innodb_trx 定位长事务。\n2. 缩短事务，避免事务内做远程调用。\n3. 检查更新条件是否命中索引以缩小锁范围。\n"
+  enabled: true
+  status: stable

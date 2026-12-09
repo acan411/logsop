@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: 9adea82d
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:56:12+08:00'
+  updated_at: '2026-12-08T16:56:12+08:00'
+rules:
+- id: 9adea82d
+  title: Spring 应用启动失败
+  severity: high
+  tags:
+  - app
+  - spring
+  match:
+    any:
+    - "APPLICATION FAILED TO START"
+  explain: "Spring Boot 启动自检未通过，常见于端口占用、配置缺失或 Bean 初始化异常。\n"
+  action: "1. 查看启动日志中的 Description 与 Action 段。\n2. 检查端口与关键配置项。\n3. 修复后重新构建启动。\n"
+  enabled: true
+  status: stable

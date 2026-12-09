@@ -1,0 +1,22 @@
+schema_version: 1
+meta:
+  name: 259dfec5
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:46:12+08:00'
+  updated_at: '2026-12-08T16:46:12+08:00'
+rules:
+- id: 259dfec5
+  title: PostgreSQL 连接被服务端终止
+  severity: medium
+  tags:
+  - db
+  - postgresql
+  match:
+    any:
+    - terminating connection due to
+    - server closed the connection unexpectedly
+  explain: "连接因空闲超时、管理员终止或服务端异常而断开，应用侧表现为连接失效。\n"
+  action: "1. 核对 idle_in_transaction_session_timeout 等配置。\n2. 连接池开启有效性检测。\n3. 检查数据库重启与主备切换记录。\n"
+  enabled: true
+  status: stable

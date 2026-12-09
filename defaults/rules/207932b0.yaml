@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: 207932b0
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:56:12+08:00'
+  updated_at: '2026-12-08T16:56:12+08:00'
+rules:
+- id: 207932b0
+  title: Spring Bean 循环依赖
+  severity: high
+  tags:
+  - app
+  - spring
+  match:
+    any:
+    - "BeanCurrentlyInCreationException"
+  explain: "Bean 之间存在无法化解的循环依赖，容器启动失败。\n"
+  action: "1. 梳理依赖关系并抽取公共服务。\n2. 使用 @Lazy 延迟注入打断循环。\n3. 改为事件或接口解耦。\n"
+  enabled: true
+  status: stable

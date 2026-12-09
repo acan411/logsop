@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: b70937d9
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:43:41+08:00'
+  updated_at: '2026-12-08T16:43:41+08:00'
+rules:
+- id: b70937d9
+  title: Java 类型转换异常
+  severity: medium
+  tags:
+  - app
+  - java
+  match:
+    any:
+    - ClassCastException
+  explain: "强制转换的对象实际类型与目标类型不兼容，常见于泛型擦除、反序列化与集合混存。\n"
+  action: "1. 定位强转位置并打印实际类型。\n2. 使用 instanceof 或泛型约束替代直接强转。\n3. 检查反序列化目标类型配置。\n"
+  enabled: true
+  status: stable

@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: ca47914e
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:43:41+08:00'
+  updated_at: '2026-12-08T16:43:41+08:00'
+rules:
+- id: ca47914e
+  title: Python 键不存在
+  severity: low
+  tags:
+  - app
+  - python
+  match:
+    any:
+    - KeyError
+  explain: "字典中不存在指定键，常见于配置缺失、接口字段变更、大小写不一致。\n"
+  action: "1. 打印缺失的键与实际键集合。\n2. 改用 dict.get 提供默认值。\n3. 解析外部数据前做字段校验。\n"
+  enabled: true
+  status: stable

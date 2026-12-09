@@ -1,0 +1,11 @@
+{
+  "rule_id": "f652ce44",
+  "cases": [
+    {
+      "file": "sample.log",
+      "hits": 1,
+      "first_line": 2,
+      "evidence_contains": "Connection refused"
+    }
+  ]
+}

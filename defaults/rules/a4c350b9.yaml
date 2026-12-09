@@ -1,0 +1,22 @@
+schema_version: 1
+meta:
+  name: a4c350b9
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T17:01:03+08:00'
+  updated_at: '2026-12-08T17:01:03+08:00'
+rules:
+- id: a4c350b9
+  title: 镜像拉取失败
+  severity: high
+  tags:
+  - os
+  - k8s
+  match:
+    any:
+    - "ImagePullBackOff"
+    - "ErrImagePull"
+  explain: "节点无法拉取镜像，常见于镜像地址错误、凭据缺失或仓库不可达。\n"
+  action: "1. 核对镜像地址与 tag 是否存在。\n2. 检查 imagePullSecrets 配置。\n3. 验证节点到镜像仓库的网络。\n"
+  enabled: true
+  status: stable

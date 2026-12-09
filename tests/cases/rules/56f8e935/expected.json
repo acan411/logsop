@@ -1,0 +1,11 @@
+{
+  "rule_id": "56f8e935",
+  "cases": [
+    {
+      "file": "sample.log",
+      "hits": 1,
+      "first_line": 1,
+      "evidence_contains": "Traceback (most recent call last)"
+    }
+  ]
+}

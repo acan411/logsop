@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: 970a596c
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:43:41+08:00'
+  updated_at: '2026-12-08T16:43:41+08:00'
+rules:
+- id: 970a596c
+  title: Python 除零错误
+  severity: low
+  tags:
+  - app
+  - python
+  match:
+    any:
+    - ZeroDivisionError
+  explain: "除数为 0，常见于统计分母为空、配置比例为 0 时未做保护。\n"
+  action: "1. 计算前判断分母是否为 0。\n2. 空数据集直接返回默认结果。\n3. 对配置项增加范围校验。\n"
+  enabled: true
+  status: stable

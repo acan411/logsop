@@ -1,0 +1,3 @@
+2026-12-01 13:20:00 [ERROR] app - java.lang.OutOfMemoryError: Java heap space
+	at com.example.job.BatchRunner.run(BatchRunner.java:42)
+2026-12-01 13:20:01 [ERROR] app - worker exited with code 1

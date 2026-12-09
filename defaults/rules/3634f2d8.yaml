@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: 3634f2d8
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:56:12+08:00'
+  updated_at: '2026-12-08T16:56:12+08:00'
+rules:
+- id: 3634f2d8
+  title: Nginx upstream 响应超时
+  severity: high
+  tags:
+  - app
+  - nginx
+  match:
+    any:
+    - "upstream timed out"
+  explain: "Nginx 等待上游响应超过 proxy_read_timeout，常见于上游处理慢或下游依赖阻塞。\n"
+  action: "1. 定位上游接口耗时与慢 SQL。\n2. 调整 proxy_read_timeout 与缓冲区配置。\n3. 评估上游扩容与异步化改造。\n"
+  enabled: true
+  status: stable

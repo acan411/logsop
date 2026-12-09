@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: c0b5d1c3
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:47:43+08:00'
+  updated_at: '2026-12-08T16:47:43+08:00'
+rules:
+- id: c0b5d1c3
+  title: Redis 集群键不在同一槽位
+  severity: medium
+  tags:
+  - db
+  - redis
+  match:
+    any:
+    - CROSSSLOT Keys in request don't hash to the same slot
+  explain: "集群模式下多键命令涉及的键落在不同槽位，命令被直接拒绝。\n"
+  action: "1. 使用 hash tag（{}）让相关键落到同一槽位。\n2. 将多键命令拆分为单键操作。\n3. 设计键结构时保持同业务键的 hash tag 一致。\n"
+  enabled: true
+  status: stable

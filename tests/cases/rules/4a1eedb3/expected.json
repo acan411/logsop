@@ -1,0 +1,11 @@
+{
+  "rule_id": "4a1eedb3",
+  "cases": [
+    {
+      "file": "sample.log",
+      "hits": 1,
+      "first_line": 2,
+      "evidence_contains": "Deadlock found when trying to get lock"
+    }
+  ]
+}

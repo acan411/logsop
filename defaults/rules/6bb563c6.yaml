@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: 6bb563c6
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:46:12+08:00'
+  updated_at: '2026-12-08T16:46:12+08:00'
+rules:
+- id: 6bb563c6
+  title: PostgreSQL 连接数超限
+  severity: high
+  tags:
+  - db
+  - postgresql
+  match:
+    any:
+    - too many clients already
+  explain: "数据库已无空闲连接槽位，新连接被拒绝，通常是连接池配置过大或连接未及时释放。\n"
+  action: "1. 排查连接泄漏与长事务。\n2. 引入 PgBouncer 或调小应用侧池上限。\n3. 调整 max_connections 时同步评估内存开销。\n"
+  enabled: true
+  status: stable

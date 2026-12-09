@@ -1,0 +1,22 @@
+schema_version: 1
+meta:
+  name: 51e91662
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:43:41+08:00'
+  updated_at: '2026-12-08T16:43:41+08:00'
+rules:
+- id: 51e91662
+  title: Java 类或依赖缺失
+  severity: high
+  tags:
+  - app
+  - java
+  match:
+    any:
+    - ClassNotFoundException
+    - NoClassDefFoundError
+  explain: "运行时找不到指定类，多因依赖未打包、版本冲突、类名拼写错误或静态初始化失败。\n"
+  action: "1. 确认依赖版本与打包产物是否包含该类。\n2. 检查传递依赖冲突（如 mvn dependency:tree）。\n3. 静态初始化失败需查看首次报错堆栈。\n"
+  enabled: true
+  status: stable

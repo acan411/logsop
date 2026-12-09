@@ -1,0 +1,22 @@
+schema_version: 1
+meta:
+  name: b3573692
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:46:12+08:00'
+  updated_at: '2026-12-08T16:46:12+08:00'
+rules:
+- id: b3573692
+  title: Elasticsearch 熔断器触发
+  severity: high
+  tags:
+  - db
+  - elasticsearch
+  match:
+    any:
+    - circuit_breaking_exception
+    - CircuitBreakingException
+  explain: "内存或请求体超过熔断阈值，节点主动拒绝请求以保护自身稳定。\n"
+  action: "1. 检查堆内存使用与 GC 情况。\n2. 减少单次查询返回量与聚合规模。\n3. 必要时扩容节点或调整熔断阈值。\n"
+  enabled: true
+  status: stable

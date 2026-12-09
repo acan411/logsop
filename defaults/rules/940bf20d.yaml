@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: 940bf20d
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:43:41+08:00'
+  updated_at: '2026-12-08T16:43:41+08:00'
+rules:
+- id: 940bf20d
+  title: Go 类型断言失败
+  severity: medium
+  tags:
+  - app
+  - go
+  match:
+    any:
+    - interface conversion
+  explain: "接口值实际类型与断言类型不一致，未使用带 ok 的断言形式时直接 panic。\n"
+  action: "1. 改用 value, ok := x.(T) 形式。\n2. 断言前打印实际类型辅助定位。\n3. 上下游约定统一类型定义。\n"
+  enabled: true
+  status: stable

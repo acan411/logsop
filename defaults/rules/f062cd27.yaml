@@ -1,0 +1,24 @@
+schema_version: 1
+meta:
+  name: f062cd27
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T17:01:03+08:00'
+  updated_at: '2026-12-08T17:01:03+08:00'
+rules:
+- id: f062cd27
+  title: Kafka broker 不可用
+  severity: high
+  tags:
+  - app
+  - kafka
+  match:
+    any:
+    - "Broker may not be available"
+    - "Connection to node .* could not be established"
+    - "NOT_LEADER_FOR_PARTITION"
+    - "LEADER_NOT_AVAILABLE"
+  explain: "客户端无法连接或找不到分区 Leader，常见于 broker 宕机、网络分区或元数据过期。\n"
+  action: "1. 检查 broker 存活与集群状态。\n2. 核对客户端 bootstrap.servers 配置。\n3. 确认分区 Leader 选举是否完成。\n"
+  enabled: true
+  status: stable

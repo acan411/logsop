@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: 1a8e1548
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:53:54+08:00'
+  updated_at: '2026-12-08T16:53:54+08:00'
+rules:
+- id: 1a8e1548
+  title: 500 服务端内部错误
+  severity: high
+  tags:
+  - network
+  - http
+  match:
+    any:
+    - 500 Internal Server Error
+  explain: "服务端处理请求时抛出未捕获异常，具体原因需结合应用日志定位。\n"
+  action: "1. 检索同一时间点的异常堆栈。\n2. 确认是否为特定入参触发。\n3. 补充全局异常处理与错误上报。\n"
+  enabled: true
+  status: stable

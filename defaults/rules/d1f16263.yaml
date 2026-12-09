@@ -1,0 +1,24 @@
+schema_version: 1
+meta:
+  name: d1f16263
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T17:01:03+08:00'
+  updated_at: '2026-12-08T17:01:03+08:00'
+rules:
+- id: d1f16263
+  title: RocketMQ 发送超时或客户端异常
+  severity: high
+  tags:
+  - app
+  - rocketmq
+  match:
+    any:
+    - "sendDefaultImpl call timeout"
+    - "broker busy"
+    - "MQClientException"
+    - "\\[TIMEOUT_CLEAN_QUEUE\\]"
+  explain: "消息发送超时或被 broker 拒绝，常见于 broker 负载高、网络抖动或客户端积压。\n"
+  action: "1. 检查 broker 负载与磁盘使用率。\n2. 核对发送超时与重试配置。\n3. 关注是否集中在大消息或热点 topic。\n"
+  enabled: true
+  status: stable

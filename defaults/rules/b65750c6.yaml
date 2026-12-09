@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: b65750c6
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:56:12+08:00'
+  updated_at: '2026-12-08T16:56:12+08:00'
+rules:
+- id: b65750c6
+  title: Spring 上传文件超限
+  severity: medium
+  tags:
+  - app
+  - spring
+  match:
+    any:
+    - "MaxUploadSizeExceededException"
+  explain: "上传文件超过 multipart 配置上限，请求被拒绝。\n"
+  action: "1. 调整 spring.servlet.multipart.max-file-size。\n2. 大文件改用分片上传。\n3. 前端提前校验文件大小。\n"
+  enabled: true
+  status: stable

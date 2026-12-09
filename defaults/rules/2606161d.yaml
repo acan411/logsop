@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: 2606161d
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:53:54+08:00'
+  updated_at: '2026-12-08T16:53:54+08:00'
+rules:
+- id: 2606161d
+  title: 503 服务不可用
+  severity: high
+  tags:
+  - network
+  - http
+  match:
+    any:
+    - 503 Service Unavailable
+  explain: "服务暂时无法处理请求，常见于后端实例全部摘除、过载或维护中。\n"
+  action: "1. 确认后端实例数量与健康检查状态。\n2. 检查是否触发限流或熔断。\n3. 关注资源水位与扩容策略。\n"
+  enabled: true
+  status: stable

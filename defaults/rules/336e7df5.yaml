@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: 336e7df5
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:43:41+08:00'
+  updated_at: '2026-12-08T16:43:41+08:00'
+rules:
+- id: 336e7df5
+  title: Java 非法状态
+  severity: medium
+  tags:
+  - app
+  - java
+  match:
+    any:
+    - IllegalStateException
+  explain: "对象或组件当前状态不允许执行该操作，常见于重复初始化、关闭后使用、状态机流转错误。\n"
+  action: "1. 确认调用时序与组件生命周期。\n2. 增加状态判断与幂等保护。\n3. 检查并发下状态被重复修改。\n"
+  enabled: true
+  status: stable

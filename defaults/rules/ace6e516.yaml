@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: ace6e516
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:56:12+08:00'
+  updated_at: '2026-12-08T16:56:12+08:00'
+rules:
+- id: ace6e516
+  title: Tomcat 连接器初始化失败
+  severity: high
+  tags:
+  - app
+  - tomcat
+  match:
+    any:
+    - "Failed to initialize connector"
+  explain: "Tomcat 连接器无法初始化，常见于端口占用、证书配置错误或权限不足。\n"
+  action: "1. 检查端口占用与防火墙。\n2. 核对 SSL 证书路径与密码。\n3. 确认运行账号的端口绑定权限。\n"
+  enabled: true
+  status: stable

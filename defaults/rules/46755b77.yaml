@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: 46755b77
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:43:41+08:00'
+  updated_at: '2026-12-08T16:43:41+08:00'
+rules:
+- id: 46755b77
+  title: Go 数组或切片下标越界
+  severity: high
+  tags:
+  - app
+  - go
+  match:
+    any:
+    - index out of range
+  explain: "访问切片或数组时下标超出长度，Go 运行时 panic，常见于按长度推算下标或并发扩容。\n"
+  action: "1. 核对下标与 len 的关系。\n2. 使用 range 替代手写下标。\n3. 并发场景对切片加锁或改用通道传递。\n"
+  enabled: true
+  status: stable

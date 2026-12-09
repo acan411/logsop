@@ -1,0 +1,11 @@
+{
+  "rule_id": "3e1edaa7",
+  "cases": [
+    {
+      "file": "sample.log",
+      "hits": 1,
+      "first_line": 1,
+      "evidence_contains": "Connection reset by peer"
+    }
+  ]
+}

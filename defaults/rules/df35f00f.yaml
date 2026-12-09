@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: df35f00f
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T09:35:32+08:00'
+  updated_at: '2026-12-08T09:35:32+08:00'
+rules:
+- id: df35f00f
+  title: 数据库连接数打满
+  severity: high
+  tags:
+  - db
+  - mysql
+  match:
+    any:
+    - Too many connections
+  explain: "连接池或数据库侧的连接数达到上限，新的请求拿不到连接，会直接失败。\n"
+  action: "1. 检查应用连接池配置与是否泄漏连接。\n2. 排查慢查询与长事务，减少连接占用。\n3. 必要时临时调大 max_connections，但要评估内存开销。\n"
+  enabled: true
+  status: stable

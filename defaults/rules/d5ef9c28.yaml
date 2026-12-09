@@ -1,0 +1,23 @@
+schema_version: 1
+meta:
+  name: d5ef9c28
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T17:01:03+08:00'
+  updated_at: '2026-12-08T17:01:03+08:00'
+rules:
+- id: d5ef9c28
+  title: RabbitMQ 连接或认证被拒
+  severity: high
+  tags:
+  - app
+  - rabbitmq
+  match:
+    any:
+    - "ACCESS_REFUSED"
+    - "CONNECTION_FORCED"
+    - "NOT_ALLOWED"
+  explain: "RabbitMQ 拒绝连接或强制关闭连接，常见于账号权限不足、vhost 错误或节点重启。\n"
+  action: "1. 核对账号、vhost 与权限配置。\n2. 检查 broker 节点状态与内存水位。\n3. 确认客户端重连策略生效。\n"
+  enabled: true
+  status: stable

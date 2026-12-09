@@ -1,0 +1,27 @@
+.venv/
+# 本机个人配置（日志目录等），基线见 config/logsop.config.yaml
+config/local.config.yaml
+# 规则运行副本（内置基线见 defaults/rules），含用户自定义规则
+/rules/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+logs/
+reports/
+uploads/
+build/dist/
+build/work/
+build/tmp/
+build/requirements.lock.txt
+# 构建时生成的 Windows 版本资源
+build/version.rc
+dist/
+.venv-build/
+*.spec
+.idea/
+.vscode/
+.coverage
+htmlcov/
+.mypy_cache/
+*.egg-info/

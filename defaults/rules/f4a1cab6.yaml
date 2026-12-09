@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: f4a1cab6
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:43:41+08:00'
+  updated_at: '2026-12-08T16:43:41+08:00'
+rules:
+- id: f4a1cab6
+  title: Java 元素不存在
+  severity: low
+  tags:
+  - app
+  - java
+  match:
+    any:
+    - NoSuchElementException
+  explain: "从空集合或空迭代器中取元素时抛出，常见于 Optional.get、队列 poll 后误用、扫描器读到末尾。\n"
+  action: "1. 取元素前判断集合是否为空。\n2. 使用 orElse、peek 等安全 API 替代直接 get。\n3. 排查上游数据是否未按预期写入。\n"
+  enabled: true
+  status: stable

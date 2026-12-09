@@ -1,0 +1,23 @@
+schema_version: 1
+meta:
+  name: a3c7fedd
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T17:01:03+08:00'
+  updated_at: '2026-12-08T17:01:03+08:00'
+rules:
+- id: a3c7fedd
+  title: Kafka 序列化失败
+  severity: medium
+  tags:
+  - app
+  - kafka
+  match:
+    any:
+    - "SerializationException"
+    - "Error deserializing"
+    - "RecordDeserializationException"
+  explain: "消息键值无法按配置的序列化器编解码，常见于生产消费两端协议不一致。\n"
+  action: "1. 核对生产端与消费端序列化器配置。\n2. 检查消息体是否为预期格式。\n3. 必要时为异常消息配置死信队列。\n"
+  enabled: true
+  status: stable

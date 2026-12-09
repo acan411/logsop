@@ -1,0 +1,22 @@
+schema_version: 1
+meta:
+  name: 12a7852e
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:53:54+08:00'
+  updated_at: '2026-12-08T16:53:54+08:00'
+rules:
+- id: 12a7852e
+  title: UDP 报文过长
+  severity: medium
+  tags:
+  - network
+  - udp
+  match:
+    any:
+    - Message too long
+    - EMSGSIZE
+  explain: "单次发送的 UDP 报文超过链路 MTU 或协议上限，发送失败。\n"
+  action: "1. 控制业务报文大小在 MTU 以内。\n2. 大报文改为应用层分片。\n3. 检查路径 MTU 与隧道封装开销。\n"
+  enabled: true
+  status: stable

@@ -1,0 +1,23 @@
+schema_version: 1
+meta:
+  name: ef106306
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T09:35:32+08:00'
+  updated_at: '2026-12-08T09:35:32+08:00'
+rules:
+- id: ef106306
+  title: JVM 内存溢出
+  severity: critical
+  tags:
+  - app
+  - jvm
+  - memory
+  match:
+    any:
+    - java.lang.OutOfMemoryError
+    - 'OutOfMemoryError: Java heap space'
+  explain: "堆内存不足以容纳当前对象，JVM 抛出内存溢出错误。进程可能已经无法继续处理请求。\n"
+  action: "1. 检查是否有内存泄漏或一次加载过多数据。\n2. 结合 GC 日志与堆快照定位大对象来源。\n3. 临时可调大堆内存，但需同时排查根因。\n"
+  enabled: true
+  status: stable

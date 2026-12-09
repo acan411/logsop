@@ -1,0 +1,11 @@
+{
+  "rule_id": "26bf9862",
+  "cases": [
+    {
+      "file": "sample.log",
+      "hits": 1,
+      "first_line": 1,
+      "evidence_contains": "java.lang.StackOverflowError"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+schema_version: 1
+meta:
+  name: 4a1eedb3
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T09:35:32+08:00'
+  updated_at: '2026-12-08T09:35:32+08:00'
+rules:
+- id: 4a1eedb3
+  title: MySQL 检测到死锁
+  severity: high
+  tags:
+  - db
+  - mysql
+  match:
+    any:
+    - Deadlock found when trying to get lock
+    - deadlock detected
+  explain: "两个或多个事务互相持有对方需要的锁，数据库为了打破循环，主动回滚了其中一个事务。\n用户侧通常表现为偶发的「下单失败、请重试」。\n"
+  action: "1. 检查应用是否存在长事务或未及时提交的事务。\n2. 统一多表更新顺序，降低交叉加锁概率。\n3. 对高频冲突字段补充合适索引，缩短持锁时间。\n"
+  refs:
+  - https://dev.mysql.com/doc/refman/8.0/en/innodb-deadlocks.html
+  enabled: true
+  status: stable

@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: 56f8e935
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T09:35:32+08:00'
+  updated_at: '2026-12-08T09:35:32+08:00'
+rules:
+- id: 56f8e935
+  title: Python 未捕获异常
+  severity: medium
+  tags:
+  - app
+  - python
+  match:
+    any:
+    - Traceback \(most recent call last\)
+  explain: "程序抛出了未被捕获的异常，堆栈会指出出错的文件与行号，通常是代码缺陷或输入数据异常。\n"
+  action: "1. 按堆栈定位出错代码行与入参。\n2. 补充异常捕获与输入校验。\n3. 为高频异常补充监控与告警。\n"
+  enabled: true
+  status: stable

@@ -1,0 +1,21 @@
+schema_version: 1
+meta:
+  name: 3e038764
+  author: logsop
+  version: 1
+  created_at: '2026-12-08T16:56:12+08:00'
+  updated_at: '2026-12-08T16:56:12+08:00'
+rules:
+- id: 3e038764
+  title: Nginx 客户端请求体过大
+  severity: medium
+  tags:
+  - app
+  - nginx
+  match:
+    any:
+    - "client intended to send too large body"
+  explain: "请求体超过 client_max_body_size，Nginx 直接拒绝请求。\n"
+  action: "1. 调整 client_max_body_size。\n2. 大文件改用分片上传。\n3. 前端提前校验文件大小。\n"
+  enabled: true
+  status: stable

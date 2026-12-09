@@ -1,0 +1,6 @@
+2026-12-01 14:00:00 [ERROR] worker - job failed
+Traceback (most recent call last):
+  File "worker.py", line 12, in run
+    data = load()
+ValueError: bad payload
+2026-12-01 14:00:01 [INFO] worker - job requeued

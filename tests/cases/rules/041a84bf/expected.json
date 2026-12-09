@@ -1,0 +1,11 @@
+{
+  "rule_id": "041a84bf",
+  "cases": [
+    {
+      "file": "sample.log",
+      "hits": 1,
+      "first_line": 1,
+      "evidence_contains": "OOM command not allowed"
+    }
+  ]
+}
